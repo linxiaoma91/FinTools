@@ -62,7 +62,7 @@ with st.sidebar:
     st.header("⚙️ Eingaben")
 
     st.subheader("Sparplan?")
-    start_betrag = st.number_input("Monatlicher StartBetrag (€)",
+    start_betrag = st.number_input("Monatliche Einzahlung Depot (€)",
                                    min_value=0.0, value=250.0, step=25.0)
 
     start_miete = st.number_input("Start-Miete (€/Monat)",
