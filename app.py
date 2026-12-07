@@ -132,29 +132,29 @@ col_a, col_b = st.columns(2, gap="large")
 
 with col_a:
     st.subheader("📈 Sparplan / Depot")
-    st.metric("Gesamteinzahlung (B6)", eur(gesamteinzahlung),
+    st.metric("Gesamteinzahlung", eur(gesamteinzahlung),
               help="B1*((1+I1/12)^B2-1)/(I1/12) – Summe aller Einzahlungen, "
                    "mit der Inflation hochgerechnet.")
-    st.metric("Gesamtwert (B5)", eur(gesamtwert),
+    st.metric("Gesamtwert", eur(gesamtwert),
               help="Endwert des Depots: Einzahlungen wachsen mit der Inflation, "
                    "verzinst mit dem jährlichen Return.")
-    st.metric("Monatl. Dividende (B11)", eur(monatl_div, 2),
+    st.metric("Monatl. Dividende nach Laufzeit)", eur(monatl_div, 2),
               help="B6*(B3-I1)/12 – reale monatliche Ausschüttung "
                    "(Rendite minus Inflation).")
 
 with col_b:
     st.subheader("🏠 Immobilie")
-    st.metric("Monatliche Rate (E6)", eur(mon_rate, 2),
+    st.metric("Monatliche Rate", eur(mon_rate, 2),
               help="Annuität der Hypothek bei gegebener Laufzeit und Verzinsung.")
-    st.metric("Davon Zinsen gesamt (E8)", eur(zinsen_gesamt),
+    st.metric("Davon Zinsen gesamt", eur(zinsen_gesamt),
               help="E6*E2-E1 – gesamte Zinslast über die Laufzeit.")
-    st.metric("Gesamtkosten (E9)", eur(gesamtkosten),
+    st.metric("Gesamtkosten", eur(gesamtkosten),
               help="E1+E8 – Darlehen plus Zinsen.")
-    st.metric("Hauswert nach Laufzeit (E11)", eur(hauswert),
+    st.metric("Hauswert nach Laufzeit", eur(hauswert),
               help="E1*(1+I1)^(E2/12) – Wertsteigerung des Hauses mit der Inflation.")
 
 st.divider()
-st.metric("Miete gesamt über die Laufzeit (B7)", eur(miete_gesamt),
+st.metric("Miete gesamt über die Laufzeit", eur(miete_gesamt),
           help="G1*((1+I1/12)^B2-1)/(I1/12) – Summe aller Mietzahlungen, "
                "jährlich mit der Inflation steigend.")
 
