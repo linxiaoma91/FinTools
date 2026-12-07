@@ -105,6 +105,9 @@ monatl_div = gesamteinzahlung * (jaehrl_return - inflation) / 12
 # B7: Miete (kumuliert, mit Inflation steigend)
 miete_gesamt = fv_constant(start_miete, i_m, laufzeit)
 
+# B7b: monatliche Miete am Ende der Laufzeit
+miete_ende = start_miete * (1 + i_m) ** laufzeit
+
 # E6: monatliche Rate der Hypothek
 mon_rate = annuity_payment(hypothek, z_m, kredit_laufzeit)
 
@@ -153,6 +156,13 @@ st.divider()
 st.metric("Miete gesamt über die Laufzeit (B7)", eur(miete_gesamt),
           help="G1*((1+I1/12)^B2-1)/(I1/12) – Summe aller Mietzahlungen, "
                "jährlich mit der Inflation steigend.")
+
+st.metric(
+    "Monatliche Miete am Ende der Laufzeit",
+    eur(miete_ende, 2),
+    help="G1*(1+I1/12)^B2 – monatliche Miete nach der Laufzeit, "
+         "monatlich mit der Inflation gesteigert."
+)
 
 
 # --------------------------------------------------------------------------
