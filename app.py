@@ -60,6 +60,14 @@ def restschuld(principal: float, rate: float, n: float, t: float) -> float:
 # --------------------------------------------------------------------------
 st.title("💰 FinApp – Sparen vs. Immobilie")
 
+st.markdown(
+  "Vergleicht zwei Strategien: Miete bezahlen und in Aktien sparen ODER auf Hypothek kaufen"
+  "Annahmen: "
+  "Rückzahlung der Hypothek mit konstanter Rate über gegebenen Zeitraum. Miete, Sparrate und Hauswert steigen mit der Inflation. "
+  "Alles andere bleibt konstant. Keine Steuern, keine sonstigen Kosten."
+  "Das Depot zahlt am Ende des Einzahlzeitraums Rendite minus Inflation aus."
+)
+
 st.subheader("⚙️ Eingaben")
 
 col_in_a, col_in_b = st.columns(2, gap="large")
@@ -146,6 +154,17 @@ with col_a:
     st.metric("Monatl. Dividende nach Laufzeit)", eur(monatl_div, 2),
               help="B6*(B3-I1)/12 – reale monatliche Ausschüttung "
                    "(Rendite minus Inflation).")
+  
+    st.metric("Miete gesamt über die Laufzeit", eur(miete_gesamt),
+            help="G1*((1+I1/12)^B2-1)/(I1/12) – Summe aller Mietzahlungen, "
+                 "jährlich mit der Inflation steigend.")
+  
+    st.metric(
+      "Monatliche Miete am Ende der Laufzeit",
+      eur(miete_ende, 2),
+      help="G1*(1+I1/12)^B2 – monatliche Miete nach der Laufzeit, "
+           "monatlich mit der Inflation gesteigert."
+    )
 
 with col_b:
     st.subheader("🏠 Immobilie")
@@ -158,17 +177,8 @@ with col_b:
     st.metric("Hauswert nach Laufzeit", eur(hauswert),
               help="E1*(1+I1)^(E2/12) – Wertsteigerung des Hauses mit der Inflation.")
 
-st.divider()
-st.metric("Miete gesamt über die Laufzeit", eur(miete_gesamt),
-          help="G1*((1+I1/12)^B2-1)/(I1/12) – Summe aller Mietzahlungen, "
-               "jährlich mit der Inflation steigend.")
+#st.divider()
 
-st.metric(
-    "Monatliche Miete am Ende der Laufzeit",
-    eur(miete_ende, 2),
-    help="G1*(1+I1/12)^B2 – monatliche Miete nach der Laufzeit, "
-         "monatlich mit der Inflation gesteigert."
-)
 
 
 # --------------------------------------------------------------------------
