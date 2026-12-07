@@ -64,6 +64,10 @@ with st.sidebar:
     st.subheader("Sparplan (Spalte B)")
     start_betrag = st.number_input("Monatlicher StartBetrag (€)",
                                    min_value=0.0, value=250.0, step=25.0)
+
+    start_miete = st.number_input("Start-Miete (€/Monat)",
+                                  min_value=0.0, value=800.0, step=50.0)
+  
     laufzeit = st.number_input("Laufzeit (Monate)",
                                min_value=1, value=240, step=12)
     jaehrl_return = st.number_input("Jährl. Return (%)",
@@ -78,8 +82,6 @@ with st.sidebar:
                                       min_value=1, value=240, step=12)
     zinsen = st.number_input("Zinsen (%)",
                              value=4.0, step=0.1, format="%.1f") / 100
-    start_miete = st.number_input("Start-Miete (€/Monat)",
-                                  min_value=0.0, value=800.0, step=50.0)
 
 
 # --------------------------------------------------------------------------
@@ -125,7 +127,6 @@ hauswert = hypothek * (1 + inflation) ** (kredit_laufzeit / 12)
 # Ausgabe
 # --------------------------------------------------------------------------
 st.title("💰 FinApp – Sparen vs. Immobilie")
-st.caption("Berechnet nach den Formeln aus `FinApp.xlsx` (Tabellenblatt1).")
 
 col_a, col_b = st.columns(2, gap="large")
 
