@@ -148,7 +148,7 @@ with col_a:
     st.metric("Gesamteinzahlung", eur(gesamteinzahlung),
               help="B1*((1+I1/12)^B2-1)/(I1/12) – Summe aller Einzahlungen, "
                    "mit der Inflation hochgerechnet.")
-    st.metric("Gesamtwert", eur(gesamtwert),
+    st.metric("Gesamtwert des Depots", eur(gesamtwert),
               help="Endwert des Depots: Einzahlungen wachsen mit der Inflation, "
                    "verzinst mit dem jährlichen Return.")
 
