@@ -151,13 +151,15 @@ with col_a:
     st.metric("Gesamtwert", eur(gesamtwert),
               help="Endwert des Depots: Einzahlungen wachsen mit der Inflation, "
                    "verzinst mit dem jährlichen Return.")
+
+    st.metric("Miete bezahlt über die Laufzeit", eur(miete_gesamt),
+            help="G1*((1+I1/12)^B2-1)/(I1/12) – Summe aller Mietzahlungen, "
+                 "jährlich mit der Inflation steigend.")
     st.metric("Monatl. Dividende nach Laufzeit)", eur(monatl_div, 2),
               help="B6*(B3-I1)/12 – reale monatliche Ausschüttung "
                    "(Rendite minus Inflation).")
   
-    st.metric("Miete gesamt über die Laufzeit", eur(miete_gesamt),
-            help="G1*((1+I1/12)^B2-1)/(I1/12) – Summe aller Mietzahlungen, "
-                 "jährlich mit der Inflation steigend.")
+
   
     st.metric(
       "Monatliche Miete am Ende der Laufzeit",
@@ -170,10 +172,10 @@ with col_b:
     st.subheader("🏠 Immobilie")
     st.metric("Monatliche Rate", eur(mon_rate, 2),
               help="Annuität der Hypothek bei gegebener Laufzeit und Verzinsung.")
-    st.metric("Davon Zinsen gesamt", eur(zinsen_gesamt),
-              help="E6*E2-E1 – gesamte Zinslast über die Laufzeit.")
     st.metric("Gesamtkosten", eur(gesamtkosten),
               help="E1+E8 – Darlehen plus Zinsen.")
+    st.metric("Davon Zinsen gesamt", eur(zinsen_gesamt),
+              help="E6*E2-E1 – gesamte Zinslast über die Laufzeit.")
     st.metric("Hauswert nach Laufzeit", eur(hauswert),
               help="E1*(1+I1)^(E2/12) – Wertsteigerung des Hauses mit der Inflation.")
 
