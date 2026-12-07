@@ -56,18 +56,22 @@ def restschuld(principal: float, rate: float, n: float, t: float) -> float:
 
 
 # --------------------------------------------------------------------------
-# Eingaben (Sidebar)
+# Eingaben (oben)
 # --------------------------------------------------------------------------
-with st.sidebar:
-    st.header("⚙️ Eingaben")
+st.title("💰 FinApp – Sparen vs. Immobilie")
 
-    st.subheader("Sparplan?")
+st.subheader("⚙️ Eingaben")
+
+col_in_a, col_in_b = st.columns(2, gap="large")
+
+with col_in_a:
+    st.markdown("**📈 Sparplan / Miete**")
     start_betrag = st.number_input("Monatliche Einzahlung Depot (€)",
                                    min_value=0.0, value=250.0, step=25.0)
 
     start_miete = st.number_input("Start-Miete (€/Monat)",
                                   min_value=0.0, value=800.0, step=50.0)
-  
+
     laufzeit = st.number_input("Laufzeit (Monate)",
                                min_value=1, value=240, step=12)
     jaehrl_return = st.number_input("Jährl. Return (%)",
@@ -75,13 +79,16 @@ with st.sidebar:
     inflation = st.number_input("Inflation (%)",
                                 value=2.0, step=0.1, format="%.1f") / 100
 
-    st.subheader("Oder Immobilie?")
+with col_in_b:
+    st.markdown("**🏠 Immobilie**")
     hypothek = st.number_input("Hypothek (€)",
                                min_value=0.0, value=250000.0, step=10000.0)
     kredit_laufzeit = st.number_input("Laufzeit Kredit (Monate)",
                                       min_value=1, value=240, step=12)
     zinsen = st.number_input("Zinsen (%)",
                              value=4.0, step=0.1, format="%.1f") / 100
+
+st.divider()
 
 
 # --------------------------------------------------------------------------
@@ -126,8 +133,6 @@ hauswert = hypothek * (1 + inflation) ** (kredit_laufzeit / 12)
 # --------------------------------------------------------------------------
 # Ausgabe
 # --------------------------------------------------------------------------
-st.title("💰 FinApp – Sparen vs. Immobilie")
-
 col_a, col_b = st.columns(2, gap="large")
 
 with col_a:
