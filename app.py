@@ -102,7 +102,7 @@ gesamteinzahlung = fv_constant(start_betrag, i_m, laufzeit)
 gesamtwert = fv_growing(start_betrag, r_m, i_m, laufzeit)
 
 # B11: monatl. Div.  = B6 * (B3 - I1) / 12
-monatl_div = gesamteinzahlung * (jaehrl_return - inflation) / 12
+monatl_div = gesamtwert * (jaehrl_return - inflation) / 12
 
 # B7: Miete (kumuliert, mit Inflation steigend)
 miete_gesamt = fv_constant(start_miete, i_m, laufzeit)
