@@ -75,7 +75,7 @@ with st.sidebar:
     inflation = st.number_input("Inflation (%)",
                                 value=2.0, step=0.1, format="%.1f") / 100
 
-    st.subheader("Oder Immobilie")
+    st.subheader("Oder Immobilie?")
     hypothek = st.number_input("Hypothek (€)",
                                min_value=0.0, value=250000.0, step=10000.0)
     kredit_laufzeit = st.number_input("Laufzeit Kredit (Monate)",
