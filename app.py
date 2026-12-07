@@ -61,10 +61,10 @@ def restschuld(principal: float, rate: float, n: float, t: float) -> float:
 st.title("💰 FinApp – Sparen vs. Immobilie")
 
 st.markdown(
-  "Vergleicht zwei Strategien: Miete bezahlen und in Aktien sparen ODER auf Hypothek kaufen. \n"
+  "Vergleicht zwei Strategien: Miete bezahlen und in Aktien sparen ODER auf Hypothek kaufen. \n\n"
   "Annahmen: "
-  "Rückzahlung der Hypothek mit konstanter Rate über gegebenen Zeitraum. Miete, Sparrate und Hauswert steigen mit der Inflation. \n"
-  "Alles andere bleibt konstant. Keine Steuern, keine sonstigen Kosten. \n"
+  "Rückzahlung der Hypothek mit konstanter Rate über gegebenen Zeitraum. Miete, Sparrate und Hauswert steigen mit der Inflation. \n\n"
+  "Alles andere bleibt konstant. Keine Steuern, keine sonstigen Kosten. \n\n"
   "Das Depot zahlt am Ende des Einzahlzeitraums Rendite minus Inflation aus."
 )
 
