@@ -29,6 +29,19 @@ DEFAULTS = {
 def money(x):
     return f"{x:,.0f} €".replace(",", "X").replace(".", ",").replace("X", ".")
 
+def pct_slider(label, min_pct, max_pct, step_pct, key, decimals=1, help=None):
+    """Slider expressed in percent (e.g. 2.5 = 2.5 %). Returns the fraction (0.025)."""
+    v = st.slider(
+        label,
+        float(min_pct),
+        float(max_pct),
+        float(DEFAULTS[key] * 100.0),
+        float(step_pct),
+        format=f"%.{decimals}f%%",
+        help=help,
+    )
+    return v / 100.0
+
 def pct(x):
     return f"{x*100:.2f} %".replace(".", ",")
 
@@ -153,20 +166,20 @@ with st.sidebar:
     st.caption("Die Startwerte entsprechen den im Excel-Blatt hinterlegten Standardwerten.")
     p = {}
     p["Kaufpreis"] = st.number_input("Kaufpreis / Baupreis (€)", min_value=1_000.0, value=DEFAULTS["Kaufpreis"], step=5_000.0)
-    p["Grundstücksanteil"] = st.slider("Grundstücksanteil", 0.0, 0.8, DEFAULTS["Grundstücksanteil"], 0.01, format="%.0f%%")
-    p["Eigenkapitalanteil"] = st.slider("Eigenkapitalanteil (ohne Kaufnebenkosten)", 0.0, 1.0, DEFAULTS["Eigenkapitalanteil"], 0.01, format="%.0f%%")
-    p["Zuschuss"] = st.slider("Anfänglicher Zuschuss (% Kaufpreis)", 0.0, 0.5, DEFAULTS["Zuschuss"], 0.0025, format="%.2f%%")
+    p["Grundstücksanteil"]    = pct_slider("Grundstücksanteil",                                    0,  80,  1,    "Grundstücksanteil",    decimals=0)
+    p["Eigenkapitalanteil"]   = pct_slider("Eigenkapitalanteil (ohne Kaufnebenkosten)",            0, 100,  1,    "Eigenkapitalanteil",   decimals=0)
+    p["Zuschuss"]             = pct_slider("Anfänglicher Zuschuss (% Kaufpreis)",                  0,  50,  0.25, "Zuschuss",             decimals=2)
     p["Laufzeit"] = st.slider("Betrachtungs-/Kreditlaufzeit (Jahre)", 1, 30, DEFAULTS["Laufzeit"])
     st.divider()
-    p["Inflation"] = st.slider("Inflationsrate p.a.", -0.02, 0.10, DEFAULTS["Inflation"], 0.001, format="%.1f%%")
-    p["Wertsteigerung"] = st.slider("Immobilien-Wertsteigerung p.a. (nominal)", -0.05, 0.15, DEFAULTS["Wertsteigerung"], 0.001, format="%.1f%%")
-    p["Nebenkosten Kauf"] = st.slider("Kaufnebenkosten (% Kaufpreis)", 0.0, 0.25, DEFAULTS["Nebenkosten Kauf"], 0.0025, format="%.2f%%")
-    p["Nebenkosten Verkauf"] = st.slider("Verkaufsnebenkosten (% Verkaufspreis)", 0.0, 0.20, DEFAULTS["Nebenkosten Verkauf"], 0.0025, format="%.2f%%")
-    p["Kaltmiete"] = st.slider("Jährliche Kaltmiete (% Immobilienwert)", 0.0, 0.15, DEFAULTS["Kaltmiete"], 0.001, format="%.1f%%")
-    p["Instandhaltung"] = st.slider("Instandhaltung (% Gebäudewert p.a.)", 0.0, 0.08, DEFAULTS["Instandhaltung"], 0.001, format="%.1f%%")
-    p["Kreditzins"] = st.slider("Effektiver Kreditzins p.a.", 0.0, 0.15, DEFAULTS["Kreditzins"], 0.001, format="%.1f%%")
-    p["Rendite Alternative"] = st.slider("Nachsteuerrendite alternatives Investment p.a.", -0.05, 0.20, DEFAULTS["Rendite Alternative"], 0.001, format="%.1f%%")
-    p["Kosten Alternative"] = st.slider("Kaufkosten alternatives Investment", 0.0, 0.05, DEFAULTS["Kosten Alternative"], 0.001, format="%.1f%%")
+    p["Inflation"]            = pct_slider("Inflationsrate p.a.",                                 -2,  10,  0.1,  "Inflation",            decimals=1)
+    p["Wertsteigerung"]       = pct_slider("Immobilien-Wertsteigerung p.a. (nominal)",            -5,  15,  0.1,  "Wertsteigerung",       decimals=1)
+    p["Nebenkosten Kauf"]     = pct_slider("Kaufnebenkosten (% Kaufpreis)",                        0,  25,  0.25, "Nebenkosten Kauf",     decimals=2)
+    p["Nebenkosten Verkauf"]  = pct_slider("Verkaufsnebenkosten (% Verkaufspreis)",                0,  20,  0.25, "Nebenkosten Verkauf",  decimals=2)
+    p["Kaltmiete"]            = pct_slider("Jährliche Kaltmiete (% Immobilienwert)",               0,  15,  0.1,  "Kaltmiete",            decimals=1)
+    p["Instandhaltung"]       = pct_slider("Instandhaltung (% Gebäudewert p.a.)",                  0,   8,  0.1,  "Instandhaltung",       decimals=1)
+    p["Kreditzins"]           = pct_slider("Effektiver Kreditzins p.a.",                           0,  15,  0.1,  "Kreditzins",           decimals=1)
+    p["Rendite Alternative"]  = pct_slider("Nachsteuerrendite alternatives Investment p.a.",       -5,  20,  0.1,  "Rendite Alternative",  decimals=1)
+    p["Kosten Alternative"]   = pct_slider("Kaufkosten alternatives Investment",                   0,   5,  0.1,  "Kosten Alternative",   decimals=1)
 
 st.subheader("Einmalige Zusatzkosten")
 st.write("Optional können zusätzliche Investitionen oder Kosten je Jahr erfasst werden. Positive Werte sind Auszahlungen.")
