@@ -115,11 +115,13 @@ def calculate(p, special_costs):
             principal = min(max(payment - interest, 0.0), debt)
             debt_payment = -payment
             debt = max(debt - principal, 0.0)
-            maintenance = -p["Instandhaltung"] * price * (1 - p["Grundstücksanteil"]) * ((1 + inflation) ** (year - 1))
+
+            property_value = property_value * (1 + p["Wertsteigerung"])
+            maintenance = -p["Instandhaltung"] * property_value * (1 - p["Grundstücksanteil"]) * ((1 + inflation) ** (year - 1))
             owner_costs = debt_payment + maintenance + extra
             owner_surcharge = -(owner_costs - rent) if rent < owner_costs else 0.0
             owner_savings = owner_savings * (1 + alt_return) - owner_surcharge * (1 - alt_cost)
-            property_value = property_value * (1 + p["Wertsteigerung"])
+            
             sale_value = property_value if year == years else 0.0
             sale_cost = -p["Nebenkosten Verkauf"] * property_value if year == years else 0.0
             owner_cashflow = debt_payment + sale_value + sale_cost + maintenance + extra + owner_surcharge
