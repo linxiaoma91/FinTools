@@ -196,11 +196,23 @@ winner = "Eigentümer" if difference > 0 else "Mieter" if difference < 0 else "G
 
 st.divider()
 st.subheader("Ergebnis nach " + str(p["Laufzeit"]) + " Jahren")
-st.caption("Vergleich der modellierten Nettovermögens-Endwerte in heutiger Kaufkraft.")
+st.caption(
+    "Vergleich der modellierten Nettovermögens-Endwerte – einmal in heutiger Kaufkraft "
+    "(real, inflationsbereinigt) und einmal nominal."
+)
+difference_nominal = result["owner_nominal"] - result["tenant_nominal"]
+
+st.markdown("##### In heutiger Kaufkraft (real, inflationsbereinigt)")
 c1, c2, c3 = st.columns(3)
 c1.metric("Nettovermögen Eigentümer (real)", money(result["owner_real"]))
 c2.metric("Nettovermögen Mieter (real)", money(result["tenant_real"]))
-c3.metric("Differenz Eigentümer − Mieter", money(difference), delta=winner)
+c3.metric("Differenz Eigentümer − Mieter (real)", money(difference), delta=winner)
+
+st.markdown("##### Nominal (nicht inflationsbereinigt)")
+n1, n2, n3 = st.columns(3)
+n1.metric("Nettovermögen Eigentümer (nominal)", money(result["owner_nominal"]))
+n2.metric("Nettovermögen Mieter (nominal)", money(result["tenant_nominal"]))
+n3.metric("Differenz Eigentümer − Mieter (nominal)", money(difference_nominal))
 
 st.info(f"Nach den gewählten Annahmen liegt der modellierte reale Endwert auf Seiten: **{winner}**.")
 m1, m2, m3 = st.columns(3)
