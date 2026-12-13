@@ -1,3 +1,131 @@
+import math
+import numpy as np
+import pandas as pd
+import streamlit as st
+import plotly.express as px
+
+st.set_page_config(page_title="Kaufen oder Mieten?", page_icon="🏠", layout="wide")
+
+st.title("Kaufen-versus-Mieten-Rechner")
+st.caption("Digitale Umsetzung des Excel-KVM-Tools V50 · Beträge in Euro, jährliche Perioden")
+
+DEFAULTS = {
+    "Kaufpreis": 300_000.0,
+    "Grundstücksanteil": 0.20,
+    "Eigenkapitalanteil": 0.10,
+    "Zuschuss": 0.00,
+    "Laufzeit": 20,
+    "Inflation": 0.025,
+    "Wertsteigerung": 0.025,
+    "Nebenkosten Kauf": 0.09,
+    "Nebenkosten Verkauf": 0.03,
+    "Kaltmiete": 0.05,
+    "Instandhaltung": 0.015,
+    "Kreditzins": 0.045,
+    "Rendite Alternative": 0.07,
+    "Kosten Alternative": 0.005,
+}
+
+def money(x):
+    return f"{x:,.0f} €".replace(",", "X").replace(".", ",").replace("X", ".")
+
+def pct(x):
+    return f"{x*100:.2f} %".replace(".", ",")
+
+def irr(values):
+    """IRR via bisection; returns None if there is no meaningful sign change/root."""
+    vals = np.asarray(values, dtype=float)
+    if not (np.any(vals < 0) and np.any(vals > 0)):
+        return None
+    def npv(rate):
+        return sum(v / ((1 + rate) ** i) for i, v in enumerate(vals))
+    lo, hi = -0.999, 10.0
+    f_lo, f_hi = npv(lo), npv(hi)
+    if not np.isfinite(f_lo) or not np.isfinite(f_hi) or f_lo * f_hi > 0:
+        return None
+    for _ in range(250):
+        mid = (lo + hi) / 2
+        f_mid = npv(mid)
+        if abs(f_mid) < 1e-7:
+            return mid
+        if f_lo * f_mid <= 0:
+            hi, f_hi = mid, f_mid
+        else:
+            lo, f_lo = mid, f_mid
+    return (lo + hi) / 2
+
+def calculate(p, special_costs):
+    price = p["Kaufpreis"]
+    years = int(p["Laufzeit"])
+    inflation = p["Inflation"]
+    equity = price * p["Eigenkapitalanteil"]
+    loan = price - equity
+    rate = p["Kreditzins"]
+    alt_return = p["Rendite Alternative"]
+    alt_cost = p["Kosten Alternative"]
+    payment = (loan / years) if abs(rate) < 1e-12 else (
+        loan * rate / (1 - (1 + rate) ** (-years))
+    )
+
+    # The Excel model treats all payments as year-end payments.
+    debt = loan
+    property_value = price
+    owner_savings = 0.0
+    tenant_savings = 0.0
+    rows = []
+    owner_cashflows = []
+    tenant_cashflows = []
+    previous_rent_base = property_value
+
+    for year in range(years + 1):
+        extra = float(special_costs.get(year, 0.0))
+        if year == 0:
+            rent = 0.0
+            debt_payment = 0.0
+            maintenance = 0.0
+            sale_value = 0.0
+            sale_cost = 0.0
+            owner_costs = extra
+            grant = price * p["Zuschuss"]
+            initial_equity_cashflow = -equity + grant
+            purchase_cost = -price * p["Nebenkosten Kauf"]
+            owner_surcharge = -(owner_costs - rent) if rent < owner_costs else 0.0
+            owner_cashflow = initial_equity_cashflow + purchase_cost + extra + owner_surcharge
+            tenant_saving = owner_cashflow
+            tenant_savings = -tenant_saving * (1 - alt_cost)
+            owner_savings = 0.0
+            owner_wealth = property_value - debt
+            tenant_cashflow = owner_cashflow
+        else:
+            rent = -property_value * p["Kaltmiete"]
+            interest = debt * rate
+            principal = min(max(payment - interest, 0.0), debt)
+            debt_payment = -payment
+            debt = max(debt - principal, 0.0)
+            maintenance = -p["Instandhaltung"] * price * (1 - p["Grundstücksanteil"]) * ((1 + inflation) ** (year - 1))
+            owner_costs = debt_payment + maintenance + extra
+            owner_surcharge = -(owner_costs - rent) if rent < owner_costs else 0.0
+            owner_savings = owner_savings * (1 + alt_return) - owner_surcharge * (1 - alt_cost)
+            property_value = property_value * (1 + p["Wertsteigerung"])
+            sale_value = property_value if year == years else 0.0
+            sale_cost = -p["Nebenkosten Verkauf"] * property_value if year == years else 0.0
+            owner_cashflow = debt_payment + sale_value + sale_cost + maintenance + extra + owner_surcharge
+            tenant_saving = owner_costs - rent if rent > owner_costs else 0.0
+            tenant_savings = tenant_savings * (1 + alt_return) - tenant_saving * (1 - alt_cost)
+            tenant_cashflow = (rent + tenant_savings) if year == years else owner_cashflow
+            owner_wealth = property_value + owner_savings + debt_payment + sale_cost + maintenance + extra if year == years else property_value + owner_savings - debt
+        owner_cashflows.append(owner_cashflow)
+        tenant_cashflows.append(tenant_cashflow)
+        rows.append({
+            "Jahr": year,
+            "Kaltmiete (Cashflow)": rent,
+            "Kreditrate": debt_payment,
+            "Instandhaltung": maintenance,
+            "Sonderkosten": extra,
+            "Zuschlag / Ausgleich": owner_surcharge,
+            "Verkaufserlös": sale_value,
+            "Verkaufskosten": sale_cost,
+            "Cashflow Eigentümer": owner_cashflow,
             "Immobilienwert": property_value,
             "Restschuld": debt,
             "Vermögen Eigentümer": owner_wealth,
