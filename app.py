@@ -156,6 +156,8 @@ with st.sidebar:
     p["Grundstücksanteil"] = st.slider("Grundstücksanteil", 0.0, 0.8, DEFAULTS["Grundstücksanteil"], 0.01, format="%.0f%%")
     p["Eigenkapitalanteil"] = st.slider("Eigenkapitalanteil (ohne Kaufnebenkosten)", 0.0, 1.0, DEFAULTS["Eigenkapitalanteil"], 0.01, format="%.0f%%")
     p["Zuschuss"] = st.slider("Anfänglicher Zuschuss (% Kaufpreis)", 0.0, 0.5, DEFAULTS["Zuschuss"], 0.0025, format="%.2f%%")
+    p["Laufzeit"] = st.slider("Betrachtungs-/Kreditlaufzeit (Jahre)", 1, 30, DEFAULTS["Laufzeit"])
+    st.divider()
     p["Inflation"] = st.slider("Inflationsrate p.a.", -0.02, 0.10, DEFAULTS["Inflation"], 0.001, format="%.1f%%")
     p["Wertsteigerung"] = st.slider("Immobilien-Wertsteigerung p.a. (nominal)", -0.05, 0.15, DEFAULTS["Wertsteigerung"], 0.001, format="%.1f%%")
     p["Nebenkosten Kauf"] = st.slider("Kaufnebenkosten (% Kaufpreis)", 0.0, 0.25, DEFAULTS["Nebenkosten Kauf"], 0.0025, format="%.2f%%")
